@@ -7,7 +7,7 @@ const serviceAccount = require("./firebase_service_key.json");   // Firebase ser
 
 require("dotenv").config();     // dot-env imported
 const app = express();          // express-js 
-const port = 2000;              // service port
+const port = 3000;              // service port
 
 // Initialize Firebase Admin SDK
 admin.initializeApp({
@@ -38,13 +38,13 @@ async function run() {
 
     const db = client.db('E-commerce-data')        // mongo-bd database name
     const dbCollection = db.collection('products')         // mongo-db collection name
-    const count = await dbCollection.countDocuments();   // mongo-bd database count in total
+    // const count = await dbCollection.countDocuments();   // mongo-bd database count in total
 
     // GET API configured for: '/' (root)
     app.get('/', (req, res) => {
       res.json({
         message: "E-Commerce-Application-Server - Root Page",
-        count
+        // count
       });
     });
 
